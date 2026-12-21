@@ -3,6 +3,7 @@ import {
   ExternalLinkAltIcon,
   PencilAltIcon,
   ExclamationTriangleIcon,
+  InfoCircleIcon,
 } from '@patternfly/react-icons';
 import PropTypes from 'prop-types';
 import { sprintf, translate as __ } from 'foremanReact/common/I18n';
@@ -180,7 +181,25 @@ const SCCProductView = ({
 
   return (
     <Card ouiaId="scc-manager-select-suse-products-card">
-      <CardTitle>{__('Selected SUSE Products')}</CardTitle>
+      <CardTitle>
+        {__('Selected SUSE Products')}
+        {sccProducts.length > 0 && (
+          <Tooltip content={__('Show all subscription tasks')}>
+            <Button
+              component="a"
+              href={foremanUrl(
+                '/foreman_tasks/tasks/?search=Subscribe+SCC+Product'
+              )}
+              target="_blank"
+              rel="noreferrer"
+              variant="plain"
+              aria-label={__('Show all subscription tasks')}
+              icon={<InfoCircleIcon />}
+              ouiaId="scc-manager-show-all-tasks-button"
+            />
+          </Tooltip>
+        )}
+      </CardTitle>
       {sccProducts.length > 0 && (
         <CardBody>
           <Flex>
@@ -211,20 +230,6 @@ const SCCProductView = ({
         </CardBody>
       )}
       <Flex>
-        {sccProducts.length > 0 && (
-          <FlexItem>
-            <Button ouiaId="scc-manager-show-all-tasks-button" variant="link">
-              <BrowserRouter>
-                <Link
-                  to="/foreman_tasks/tasks/?search=Subscribe+SCC+Product"
-                  target="_blank"
-                >
-                  {__('Show all subscription tasks')}
-                </Link>
-              </BrowserRouter>
-            </Button>
-          </FlexItem>
-        )}
         {subscriptionTaskId !== '' && (
           <FlexItem>
             <Button ouiaId="scc-manager-show-last-task-button" variant="link">
