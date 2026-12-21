@@ -1,12 +1,12 @@
 @import '~@theforeman/vendor/scss/variables';
 
-.pf-v5-c-select__toggle {
-  font-size: var(--pf-v5-global--FontSize--xs);
-  font-weight: var(--pf-v5-global--FontWeight--bold);
+.pf-v6-c-select__toggle {
+  font-size: var(--pf-t--global--font--size--body--sm);
+  font-weight: var(--pf-t--global--font--weight--body--bold);
 }
 
-.pf-v5-c-switch__input ~ .pf-v5-c-switch__label {
-  font-size: var(--pf-v5-global--FontSize--xs);
+.pf-v6-c-switch__input ~ .pf-v6-c-switch__label {
+  font-size: var(--pf-t--global--font--size--body--sm);
 }
 
 .product-picker__select-list {

@@ -26,11 +26,11 @@
 }
 
 .scc-account-form-connection-ok {
-  color: var(--pf-v5-global--success-color--100);
+  color: var(--pf-t--global--text--color--status--success--default);
 }
 
 .scc-account-form-connection-error {
-  color: var(--pf-v5-global--danger-color--100);
+  color: var(--pf-t--global--text--color--status--danger--default);
 }
 
 .scc-account-form-tooltip {
@@ -42,7 +42,7 @@
   overflow-x: hidden;
 }
 
-#content .pf-v5-l-stack__item {
+#content .pf-v6-l-stack__item {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;

@@ -2,12 +2,15 @@ import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import {
   PageSection,
-  Modal,
   Button,
   Dropdown,
   DropdownList,
   DropdownItem,
   MenuToggle,
+  Modal,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
 } from '@patternfly/react-core';
 import { Table, Thead, Tr, Th, Td, Tbody } from '@patternfly/react-table';
 import { EllipsisVIcon } from '@patternfly/react-icons';
@@ -60,7 +63,10 @@ function SccAccountsIndex({ initialAccounts }) {
   );
 
   return (
-    <PageSection ouiaId="scc-accounts-index-page-section">
+    <PageSection
+      hasBodyWrapper={false}
+      ouiaId="scc-accounts-index-page-section"
+    >
       <div className="scc-account-add-container">
         <Button
           component="a"
@@ -77,19 +83,15 @@ function SccAccountsIndex({ initialAccounts }) {
         ouiaId="scc-accounts-table"
         variant="compact"
       >
-        <Thead ouiaId="scc-accounts-table-head">
+        <Thead>
           <Tr ouiaId="scc-accounts-table-header-row">
-            <Th ouiaId="scc-accounts-name-header">{__('Name')}</Th>
-            <Th ouiaId="scc-accounts-products-header">{__('Products')}</Th>
-            <Th ouiaId="scc-accounts-last-synced-header">
-              {__('Last synced')}
-            </Th>
-            <Th width={10} ouiaId="scc-accounts-actions-header">
-              {__('Actions')}
-            </Th>
+            <Th>{__('Name')}</Th>
+            <Th>{__('Products')}</Th>
+            <Th>{__('Last synced')}</Th>
+            <Th width={10}>{__('Actions')}</Th>
           </Tr>
         </Thead>
-        <Tbody ouiaId="scc-accounts-table-body">
+        <Tbody>
           {accounts &&
             accounts.map((acc) => {
               const lastSynced = acc.sync_task ? (
@@ -106,29 +108,15 @@ function SccAccountsIndex({ initialAccounts }) {
 
               return (
                 <Tr key={acc.id} ouiaId={`scc-account-row-${acc.id}`}>
-                  <Td
-                    dataLabel={__('Name')}
-                    ouiaId={`scc-account-name-${acc.id}`}
-                  >
+                  <Td dataLabel={__('Name')}>
                     <a href={`/scc_accounts/${acc.id}/edit`}>{acc.name}</a>
                   </Td>
-                  <Td
-                    dataLabel={__('Products')}
-                    ouiaId={`scc-account-products-${acc.id}`}
-                  >
+                  <Td dataLabel={__('Products')}>
                     {acc.scc_products_with_repos_count}
                   </Td>
 
-                  <Td
-                    dataLabel={__('Last synced')}
-                    ouiaId={`scc-account-last-synced-${acc.id}`}
-                  >
-                    {lastSynced}
-                  </Td>
-                  <Td
-                    dataLabel={__('Actions')}
-                    ouiaId={`scc-account-actions-${acc.id}`}
-                  >
+                  <Td dataLabel={__('Last synced')}>{lastSynced}</Td>
+                  <Td dataLabel={__('Actions')}>
                     <div className="scc-account-actions">
                       <Button
                         variant="primary"
@@ -209,12 +197,22 @@ function SccAccountsIndex({ initialAccounts }) {
       </Table>
 
       <Modal
-        title={__('Delete SCC Account')}
         isOpen={deleteOpen}
         onClose={() => setDeleteOpen(false)}
         variant="small"
         ouiaId="scc-account-delete-modal"
-        actions={[
+        aria-labelledby="scc-account-delete-modal-title"
+      >
+        <ModalHeader
+          title={__('Delete SCC Account')}
+          labelId="scc-account-delete-modal-title"
+        />
+        <ModalBody>
+          <div className="scc-account-delete-warning">
+            {WARN_DELETE.replace('%acc_name', selectedAccountName || '')}
+          </div>
+        </ModalBody>
+        <ModalFooter>
           <Button
             key="confirm"
             variant="danger"
@@ -222,7 +220,7 @@ function SccAccountsIndex({ initialAccounts }) {
             ouiaId="scc-account-delete-confirm-button"
           >
             {__('Delete')}
-          </Button>,
+          </Button>
           <Button
             key="cancel"
             variant="link"
@@ -230,12 +228,8 @@ function SccAccountsIndex({ initialAccounts }) {
             ouiaId="scc-account-delete-cancel-button"
           >
             {__('Cancel')}
-          </Button>,
-        ]}
-      >
-        <div className="scc-account-delete-warning">
-          {WARN_DELETE.replace('%acc_name', selectedAccountName || '')}
-        </div>
+          </Button>
+        </ModalFooter>
       </Modal>
     </PageSection>
   );

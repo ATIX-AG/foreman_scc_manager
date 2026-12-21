@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
-import { Icon } from 'patternfly-react';
+import {
+  ExternalLinkAltIcon,
+  PencilAltIcon,
+  ExclamationTriangleIcon,
+} from '@patternfly/react-icons';
 import PropTypes from 'prop-types';
 import { sprintf, translate as __ } from 'foremanReact/common/I18n';
 import { foremanUrl } from 'foremanReact/common/helpers';
@@ -30,18 +34,17 @@ const addKatelloLinkToTree = (tree) => {
   const url = foremanUrl(`/products/${tree.product_id}`);
   // Link component needs to be wrapped in a Router
   tree.customBadgeContent.push(
-    <BrowserRouter>
+    <BrowserRouter key={'scc-manager-product-link-'.concat(tree.id)}>
       <Link to={url} target="_blank">
         <Tooltip content={__('Go to Product page')}>
           <Button
+            icon={<ExternalLinkAltIcon />}
             ouiaId={tree.product_id
               .toString()
               .concat('scc-manager-product-page-link')}
             variant="plain"
             id="tt-ref"
-          >
-            <Icon name="external-link" type="fa" />
-          </Button>
+          />
         </Tooltip>
       </Link>
     </BrowserRouter>
@@ -56,15 +59,14 @@ const addEditIcon = (tree, editProductTree) => {
       content={__('Add more sub products to Product tree')}
     >
       <Button
+        icon={<PencilAltIcon />}
         ouiaId={tree.id
           .toString()
           .concat('scc-manager-add-sub-products-button')}
         variant="plain"
         id={tree.id.toString()}
         onClick={(evt) => editProductTree(evt, tree.id)}
-      >
-        <Icon name="edit" type="pf" size="2x" />
-      </Button>
+      />
     </Tooltip>
   );
 
@@ -74,7 +76,7 @@ const addEditIcon = (tree, editProductTree) => {
 const addReposToTree = (tree) => {
   tree.customBadgeContent.push(
     <Tooltip
-      key="scc-manager-repoview-show-repos-tooltip"
+      key={'scc-manager-repoview-show-repos-tooltip-'.concat(tree.id)}
       content={__('Show currently added repositories')}
     >
       <SCCRepoView
@@ -88,13 +90,15 @@ const addReposToTree = (tree) => {
 
 const addValidationStatusToTree = (tree) => {
   tree.customBadgeContent.push(
-    <Tooltip content={__('Please check your SUSE subscription')}>
+    <Tooltip
+      key={'scc-manager-validation-tooltip-'.concat(tree.id)}
+      content={__('Please check your SUSE subscription')}
+    >
       <Button
+        icon={<ExclamationTriangleIcon />}
         ouiaId="scc-manager-check-suse-subscription-button"
         variant="plain"
-      >
-        <Icon name="warning-triangle-o" type="pf" size="2x" />
-      </Button>
+      />
     </Tooltip>
   );
   return tree;

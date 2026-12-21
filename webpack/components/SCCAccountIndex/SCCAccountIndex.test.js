@@ -103,15 +103,15 @@ jest.mock(
       )
     );
 
-    const Modal = ({ title, isOpen, children, actions }) =>
+    const Modal = ({ isOpen, children }) =>
       isOpen ? (
-        <div role="dialog" aria-label={title}>
-          <h2>{title}</h2>
+        <div role="dialog" aria-labelledby="mock-modal-title">
           {children}
-          {Array.isArray(actions) &&
-            actions.map((node, i) => <div key={i}>{node}</div>)}
         </div>
       ) : null;
+    const ModalHeader = ({ title }) => <h2 id="mock-modal-title">{title}</h2>;
+    const ModalBody = ({ children }) => <div>{children}</div>;
+    const ModalFooter = ({ children }) => <div>{children}</div>;
 
     return {
       __esModule: true,
@@ -122,6 +122,9 @@ jest.mock(
       DropdownItem,
       MenuToggle,
       Modal,
+      ModalHeader,
+      ModalBody,
+      ModalFooter,
     };
   },
   { virtual: true }

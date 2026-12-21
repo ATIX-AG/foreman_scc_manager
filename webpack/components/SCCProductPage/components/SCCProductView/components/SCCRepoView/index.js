@@ -11,7 +11,11 @@ import {
   DropdownList,
   MenuToggle,
 } from '@patternfly/react-core';
-import { Icon } from 'patternfly-react';
+import {
+  CheckIcon,
+  BanIcon,
+  ExclamationTriangleIcon,
+} from '@patternfly/react-icons';
 import { BrowserRouter, Link } from 'react-router-dom';
 
 import './styles.scss';
@@ -42,13 +46,13 @@ const createRepoDropDownItem = (repo, sccProductId) => (
     icon={
       repo.subscription_valid ? (
         repo.katello_repository_id !== null ? (
-          <Icon name="check" type="fa" />
+          <CheckIcon />
         ) : (
           <Tooltip
             key={'scc-manager-repo-link-tooltip-'.concat(repo.id)}
             content={__('Repository not imported')}
           >
-            <Icon name="ban" type="fa" />
+            <BanIcon />
           </Tooltip>
         )
       ) : (
@@ -56,7 +60,7 @@ const createRepoDropDownItem = (repo, sccProductId) => (
           key={'scc-manager-repo-link-tooltip-'.concat(repo.id)}
           content={__('Please check your SUSE subscription')}
         >
-          <Icon name="warning-triangle-o" type="pf" size="2x" />
+          <ExclamationTriangleIcon />
         </Tooltip>
       )
     }

@@ -45,19 +45,17 @@ const DateTimeField = ({
   onTimeChange,
 }) => (
   <FormGroup label={label} fieldId={id} ouiaId={`${id}-form-group`}>
-    <InputGroup ouiaId={`${id}-input-group`}>
+    <InputGroup>
       <DatePicker
         value={date}
         onChange={(_, val) => onDateChange(val)}
         placeholder={__('YYYY-MM-DD')}
-        ouiaId={`${id}-date-picker`}
       />
       <TimePicker
         id={`${id}-time`}
         time={time}
         onChange={(_e, timeStr) => onTimeChange(timeStr)}
         placeholder={__('HH:MM AM')}
-        ouiaId={`${id}-time-picker`}
       />
     </InputGroup>
   </FormGroup>
