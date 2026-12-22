@@ -3,6 +3,7 @@ class SccAccountsController < ApplicationController
   helper_method :create_nested_product_tree
   before_action :find_organization
   before_action :find_resource, only: %i[show edit update destroy sync]
+  before_action :redirect_on_organization_change, only: %i[show edit]
   before_action :find_available_gpg_keys, only: %i[new edit update create]
 
   # GET /scc_accounts
@@ -136,6 +137,13 @@ class SccAccountsController < ApplicationController
     else
       @selectable_gpg_keys = ::Katello::GpgKey.where(organization: org).collect { |p| [p.name, p.id] }.unshift ['None', nil]
     end
+  end
+
+  # After switching the organization, the account of the previous one must not stay visible
+  def redirect_on_organization_change
+    return if @scc_account.organization_id == @organization.id
+
+    redirect_to scc_accounts_path
   end
 
   def find_organization
