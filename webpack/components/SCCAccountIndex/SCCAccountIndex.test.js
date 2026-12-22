@@ -131,6 +131,20 @@ jest.mock(
 );
 
 jest.mock(
+  'foremanReact/components/common/EmptyState',
+  () => ({
+    EmptyStatePattern: ({ header, description, action }) => (
+      <div data-testid="empty-state">
+        <h2>{header}</h2>
+        <p>{description}</p>
+        {action}
+      </div>
+    ),
+  }),
+  { virtual: true }
+);
+
+jest.mock(
   '@patternfly/react-table',
   () => ({
     __esModule: true,
@@ -168,7 +182,7 @@ describe('SccAccountsIndex', () => {
   });
 
   it('shows expected table headers', () => {
-    renderComponent();
+    renderComponent([{ id: 1, name: 'Acc A' }]);
     ['Name', 'Products', 'Last synced', 'Actions'].forEach((h) => {
       expect(screen.getByText(h)).toBeInTheDocument();
     });
@@ -277,18 +291,14 @@ describe('SccAccountsIndex', () => {
     );
   });
 
-  it('empty state: renders headers and no data rows', () => {
+  it('empty state: renders the welcome page with an add link and no table', () => {
     renderComponent([]);
 
-    ['Name', 'Products', 'Last synced', 'Actions'].forEach((h) => {
-      expect(screen.getByText(h)).toBeInTheDocument();
-    });
-
-    expect(screen.getAllByRole('row')).toHaveLength(1);
-
-    expect(screen.queryByLabelText('Actions menu')).not.toBeInTheDocument();
+    expect(screen.getByTestId('empty-state')).toBeInTheDocument();
+    expect(screen.getByText('Welcome to SUSE Customer Center')).toBeInTheDocument();
     expect(
-      screen.queryByRole('button', { name: 'Select Products' })
-    ).not.toBeInTheDocument();
+      screen.getByRole('link', { name: 'Add SCC account' })
+    ).toHaveAttribute('href', '/scc_accounts/new');
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
   });
 });

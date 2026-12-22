@@ -15,6 +15,7 @@ import {
 import { Table, Thead, Tr, Th, Td, Tbody } from '@patternfly/react-table';
 import { EllipsisVIcon } from '@patternfly/react-icons';
 import { useDispatch } from 'react-redux';
+import { EmptyStatePattern } from 'foremanReact/components/common/EmptyState';
 import { translate as __ } from 'foremanReact/common/I18n';
 import { foremanUrl } from 'foremanReact/common/helpers';
 import { WARN_DELETE } from './SCCAccountIndexConstants';
@@ -63,138 +64,162 @@ function SccAccountsIndex({ initialAccounts }) {
   );
 
   return (
-    <PageSection
-      hasBodyWrapper={false}
-      ouiaId="scc-accounts-index-page-section"
-    >
-      <div className="scc-account-add-container">
-        <Button
-          component="a"
-          href={foremanUrl('/scc_accounts/new')}
-          variant="primary"
-          ouiaId="scc-account-add-button"
-        >
-          {__('Add SCC account')}
-        </Button>
-      </div>
+    <PageSection hasBodyWrapper={false}>
+      {accounts.length === 0 ? (
+        <EmptyStatePattern
+          icon="th"
+          header={__('Welcome to SUSE Customer Center')}
+          description={__(
+            'You have not added any SCC accounts yet. Add an SCC account to sync and subscribe to SUSE products.'
+          )}
+          documentation={{
+            url:
+              'https://docs.orcharhino.com/or/docs/sources/usage_guides/managing_sles_systems_guide.html#mssg_adding_scc_accounts',
+          }}
+          action={
+            <Button
+              component="a"
+              href={foremanUrl('/scc_accounts/new')}
+              variant="primary"
+              ouiaId="scc-account-welcome-add-button"
+            >
+              {__('Add SCC account')}
+            </Button>
+          }
+        />
+      ) : (
+        <>
+          <div className="scc-account-add-container">
+            <Button
+              component="a"
+              href={foremanUrl('/scc_accounts/new')}
+              variant="primary"
+              ouiaId="scc-account-add-button"
+            >
+              {__('Add SCC account')}
+            </Button>
+          </div>
 
-      <Table
-        aria-label={__('SUSE subscriptions')}
-        ouiaId="scc-accounts-table"
-        variant="compact"
-      >
-        <Thead>
-          <Tr ouiaId="scc-accounts-table-header-row">
-            <Th>{__('Name')}</Th>
-            <Th>{__('Products')}</Th>
-            <Th>{__('Last synced')}</Th>
-            <Th width={10}>{__('Actions')}</Th>
-          </Tr>
-        </Thead>
-        <Tbody>
-          {accounts &&
-            accounts.map((acc) => {
-              const lastSynced = acc.sync_task ? (
-                <a
-                  target="_blank"
-                  href={foremanUrl(`/foreman_tasks/tasks/${acc.sync_task.id}`)}
-                  rel="noreferrer"
-                >
-                  {acc.sync_status}
-                </a>
-              ) : (
-                acc.sync_status || __('never synced')
-              );
+          <Table
+            aria-label={__('SUSE subscriptions')}
+            ouiaId="scc-accounts-table"
+            variant="compact"
+          >
+            <Thead>
+              <Tr ouiaId="scc-accounts-table-header-row">
+                <Th>{__('Name')}</Th>
+                <Th>{__('Products')}</Th>
+                <Th>{__('Last synced')}</Th>
+                <Th width={10}>{__('Actions')}</Th>
+              </Tr>
+            </Thead>
+            <Tbody>
+              {accounts &&
+                accounts.map((acc) => {
+                  const lastSynced = acc.sync_task ? (
+                    <a
+                      target="_blank"
+                      href={foremanUrl(
+                        `/foreman_tasks/tasks/${acc.sync_task.id}`
+                      )}
+                      rel="noreferrer"
+                    >
+                      {acc.sync_status}
+                    </a>
+                  ) : (
+                    acc.sync_status || __('never synced')
+                  );
 
-              return (
-                <Tr key={acc.id} ouiaId={`scc-account-row-${acc.id}`}>
-                  <Td dataLabel={__('Name')}>
-                    <a href={`/scc_accounts/${acc.id}/edit`}>{acc.name}</a>
-                  </Td>
-                  <Td dataLabel={__('Products')}>
-                    {acc.scc_products_with_repos_count}
-                  </Td>
+                  return (
+                    <Tr key={acc.id} ouiaId={`scc-account-row-${acc.id}`}>
+                      <Td dataLabel={__('Name')}>
+                        <a href={`/scc_accounts/${acc.id}/edit`}>{acc.name}</a>
+                      </Td>
+                      <Td dataLabel={__('Products')}>
+                        {acc.scc_products_with_repos_count}
+                      </Td>
 
-                  <Td dataLabel={__('Last synced')}>{lastSynced}</Td>
-                  <Td dataLabel={__('Actions')}>
-                    <div className="scc-account-actions">
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        onClick={() => {
-                          window.location.href = `/scc_accounts/${acc.id}`;
-                        }}
-                        ouiaId={`scc-account-select-products-button-${acc.id}`}
-                      >
-                        {__('Select Products')}
-                      </Button>
-
-                      <Dropdown
-                        isOpen={openMenuRow === acc.id}
-                        onSelect={() => setOpenMenuRow(null)}
-                        onOpenChange={(isOpen) =>
-                          setOpenMenuRow(isOpen ? acc.id : null)
-                        }
-                        ouiaId={`scc-account-actions-dropdown-${acc.id}`}
-                        toggle={(toggleRef) => (
-                          <MenuToggle
-                            ref={toggleRef}
-                            aria-label={__('Actions menu')}
-                            variant="plain"
-                            isExpanded={openMenuRow === acc.id}
-                            onClick={() =>
-                              setOpenMenuRow(
-                                openMenuRow === acc.id ? null : acc.id
-                              )
-                            }
-                            ouiaId={`scc-account-actions-menu-toggle-${acc.id}`}
-                          >
-                            <EllipsisVIcon />
-                          </MenuToggle>
-                        )}
-                      >
-                        <DropdownList
-                          ouiaId={`scc-account-actions-dropdown-list-${acc.id}`}
-                        >
-                          <DropdownItem
-                            key="sync"
-                            isDisabled={
-                              acc.sync_status === 'running' ||
-                              acc.sync_status === 'planned'
-                            }
+                      <Td dataLabel={__('Last synced')}>{lastSynced}</Td>
+                      <Td dataLabel={__('Actions')}>
+                        <div className="scc-account-actions">
+                          <Button
+                            variant="primary"
+                            size="sm"
                             onClick={() => {
-                              setOpenMenuRow(null);
-                              handleSync(acc.id);
+                              window.location.href = `/scc_accounts/${acc.id}`;
                             }}
-                            ouiaId={`scc-account-sync-item-${acc.id}`}
+                            ouiaId={`scc-account-select-products-button-${acc.id}`}
                           >
-                            {acc.sync_status === 'running' ||
-                            acc.sync_status === 'planned'
-                              ? __('Syncing...')
-                              : __('Sync')}
-                          </DropdownItem>
+                            {__('Select Products')}
+                          </Button>
 
-                          <DropdownItem
-                            key="delete"
-                            onClick={() => {
-                              setOpenMenuRow(null);
-                              deletingIdRef.current = acc.id;
-                              setDeleteOpen(true);
-                              setSelectedAccountName(acc.name);
-                            }}
-                            ouiaId={`scc-account-delete-item-${acc.id}`}
+                          <Dropdown
+                            isOpen={openMenuRow === acc.id}
+                            onSelect={() => setOpenMenuRow(null)}
+                            onOpenChange={(isOpen) =>
+                              setOpenMenuRow(isOpen ? acc.id : null)
+                            }
+                            ouiaId={`scc-account-actions-dropdown-${acc.id}`}
+                            toggle={(toggleRef) => (
+                              <MenuToggle
+                                ref={toggleRef}
+                                aria-label={__('Actions menu')}
+                                variant="plain"
+                                isExpanded={openMenuRow === acc.id}
+                                onClick={() =>
+                                  setOpenMenuRow(
+                                    openMenuRow === acc.id ? null : acc.id
+                                  )
+                                }
+                                ouiaId={`scc-account-actions-menu-toggle-${acc.id}`}
+                                icon={<EllipsisVIcon />}
+                              />
+                            )}
                           >
-                            {__('Delete')}
-                          </DropdownItem>
-                        </DropdownList>
-                      </Dropdown>
-                    </div>
-                  </Td>
-                </Tr>
-              );
-            })}
-        </Tbody>
-      </Table>
+                            <DropdownList
+                              ouiaId={`scc-account-actions-dropdown-list-${acc.id}`}
+                            >
+                              <DropdownItem
+                                key="sync"
+                                isDisabled={
+                                  acc.sync_status === 'running' ||
+                                  acc.sync_status === 'planned'
+                                }
+                                onClick={() => {
+                                  setOpenMenuRow(null);
+                                  handleSync(acc.id);
+                                }}
+                                ouiaId={`scc-account-sync-item-${acc.id}`}
+                              >
+                                {acc.sync_status === 'running' ||
+                                acc.sync_status === 'planned'
+                                  ? __('Syncing...')
+                                  : __('Sync')}
+                              </DropdownItem>
+
+                              <DropdownItem
+                                key="delete"
+                                onClick={() => {
+                                  setOpenMenuRow(null);
+                                  deletingIdRef.current = acc.id;
+                                  setDeleteOpen(true);
+                                  setSelectedAccountName(acc.name);
+                                }}
+                                ouiaId={`scc-account-delete-item-${acc.id}`}
+                              >
+                                {__('Delete')}
+                              </DropdownItem>
+                            </DropdownList>
+                          </Dropdown>
+                        </div>
+                      </Td>
+                    </Tr>
+                  );
+                })}
+            </Tbody>
+          </Table>
+        </>
+      )}
 
       <Modal
         isOpen={deleteOpen}
