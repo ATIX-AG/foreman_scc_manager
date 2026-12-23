@@ -295,7 +295,7 @@ describe('SccAccountsIndex', () => {
     renderComponent([]);
 
     expect(screen.getByTestId('empty-state')).toBeInTheDocument();
-    expect(screen.getByText('Welcome to SUSE Customer Center')).toBeInTheDocument();
+    expect(screen.getByText('Welcome to SCC Manager')).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: 'Add SCC account' })
     ).toHaveAttribute('href', '/scc_accounts/new');

@@ -68,7 +68,7 @@ function SccAccountsIndex({ initialAccounts }) {
       {accounts.length === 0 ? (
         <EmptyStatePattern
           icon="th"
-          header={__('Welcome to SUSE Customer Center')}
+          header={__('Welcome to SCC Manager')}
           description={__(
             'You have not added any SCC accounts yet. Add an SCC account to sync and subscribe to SUSE products.'
           )}
