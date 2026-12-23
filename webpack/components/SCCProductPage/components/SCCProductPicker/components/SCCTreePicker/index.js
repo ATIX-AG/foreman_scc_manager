@@ -38,7 +38,12 @@ const addSCCRepoPickerToTree = (
 ) => {
   tree.customBadgeContent = [];
   tree.customBadgeContent.push(
-    <Tooltip aria="none" aria-live="polite" content={__('Filter repositories')}>
+    <Tooltip
+      key={'scc-manager-filter-repos-tooltip-'.concat(tree.id)}
+      aria="none"
+      aria-live="polite"
+      content={__('Filter repositories')}
+    >
       <SCCRepoPicker
         sccRepos={tree.scc_repositories}
         disableRepos={tree.product_id === null && !tree.checkProps.checked}

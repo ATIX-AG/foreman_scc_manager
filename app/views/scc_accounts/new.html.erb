@@ -1,7 +1,6 @@
 <% title _("Add SUSE Customer Center Account") %>
 
 <%= webpacked_plugins_js_for :foreman_scc_manager %>
-<%= webpacked_plugins_css_for :foreman_scc_manager %>
 
 <%= react_component('SCCAccountForm', {
   organizationId: @scc_account.organization_id,

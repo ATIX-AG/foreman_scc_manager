@@ -54,6 +54,15 @@ class SccAccountsControllerTest < ActionController::TestCase
     assert_select 'title', "Product Selection for Account #{@scc_account.name}"
   end
 
+  test 'should redirect to index when scc_account belongs to another organization' do
+    other_org = taxonomies(:organization1)
+    session = set_session_user(:admin, other_org)
+    get :show, params: { :id => @scc_account.id }, session: session
+    assert_redirected_to scc_accounts_path
+    get :edit, params: { :id => @scc_account.id }, session: session
+    assert_redirected_to scc_accounts_path
+  end
+
   test 'should 404 for unknown scc_account' do
     get :show, params: { :id => 'does-not-exist' }, session: set_session_user
 

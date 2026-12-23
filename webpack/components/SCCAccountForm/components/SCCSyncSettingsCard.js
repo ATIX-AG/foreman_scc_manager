@@ -33,26 +33,21 @@ const SCCSyncSettingsCard = ({
   onMirroringPolicyChange,
   onMirroringOpenChange,
 }) => (
-  <Card isFlat ouiaId="scc-sync-settings-card">
-    <CardHeader ouiaId="scc-sync-settings-card-header">
-      <CardTitle
-        component="h2"
-        className="pf-v5-u-font-size-xl pf-v5-u-mt-0"
-        ouiaId="scc-sync-settings-card-title"
-      >
+  <Card ouiaId="scc-sync-settings-card">
+    <CardHeader>
+      <CardTitle component="h2" className="pf-v6-u-font-size-xl pf-v6-u-mt-0">
         {__('Repository Sync Settings')}
       </CardTitle>
     </CardHeader>
-    <CardBody ouiaId="scc-sync-settings-card-body">
-      <Grid hasGutter ouiaId="scc-sync-settings-grid">
-        <GridItem md={4} lg={4} sm={4} ouiaId="scc-gpg-key-grid-item">
+    <CardBody>
+      <Grid hasGutter>
+        <GridItem md={4} lg={4} sm={4}>
           <FormGroup
             label={
               <Tooltip
                 content={__(
                   "Use this setting if you want to automatically add a GPG key to your SUSE products upon subscription. You can change this setting in the 'Content' > 'Products' menu, later."
                 )}
-                ouiaId="scc-gpg-key-tooltip"
               >
                 <span>{__('GPG key for SUSE products')}</span>
               </Tooltip>
@@ -103,14 +98,13 @@ const SCCSyncSettingsCard = ({
           </FormGroup>
         </GridItem>
 
-        <GridItem md={4} lg={4} sm={4} ouiaId="scc-download-policy-grid-item">
+        <GridItem md={4} lg={4} sm={4}>
           <FormGroup
             label={
               <Tooltip
                 content={__(
                   'The default download policy for repositories which were created using this SCC Account.'
                 )}
-                ouiaId="scc-download-policy-tooltip"
               >
                 <span>{__('Download Policy')}</span>
               </Tooltip>
@@ -155,14 +149,13 @@ const SCCSyncSettingsCard = ({
           </FormGroup>
         </GridItem>
 
-        <GridItem md={4} lg={4} sm={4} ouiaId="scc-mirroring-policy-grid-item">
+        <GridItem md={4} lg={4} sm={4}>
           <FormGroup
             label={
               <Tooltip
                 content={__(
                   'The default mirroring policy for repositories which were created using this SCC Account.'
                 )}
-                ouiaId="scc-mirroring-policy-tooltip"
               >
                 <span>{__('Mirroring Policy')}</span>
               </Tooltip>
