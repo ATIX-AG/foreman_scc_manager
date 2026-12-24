@@ -21,6 +21,7 @@ class SccProduct < ApplicationRecord
   has_many :scc_host_products, dependent: :destroy
   has_many :scc_facets, through: :scc_host_products
   has_many :hosts, through: :scc_facets
+  has_and_belongs_to_many :scc_subscriptions, join_table: :scc_products_scc_subscriptions
 
   default_scope -> { order(:name) }
   scoped_search on: :name, complete_value: true

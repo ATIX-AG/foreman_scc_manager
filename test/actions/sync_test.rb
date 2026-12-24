@@ -20,5 +20,6 @@ class SccManagerActions < ActiveSupport::TestCase
 
     assert_action_planned_with(action, ::Actions::SccManager::SyncProducts, @scc_account)
     assert_action_planned_with(action, ::Actions::SccManager::SyncRepositories, @scc_account)
+    assert_action_planned_with(action, ::Actions::SccManager::SyncSubscriptions, @scc_account)
   end
 end
