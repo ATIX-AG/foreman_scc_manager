@@ -36,7 +36,6 @@ class SccAccountSyncTest < ActiveSupport::TestCase
           x_request_id: '67450237-e4aa-4994-a47d-ed3ce142555b',
           x_runtime: '0.144083',
           strict_transport_security: 'max-age=15552000, max-age=300',
-          content_encoding: 'gzip',
         }
       )
     ############
@@ -76,7 +75,6 @@ class SccAccountSyncTest < ActiveSupport::TestCase
           x_request_id: 'd2797941-1aed-499c-8e06-b4cb52515443',
           x_runtime: '6.671012',
           strict_transport_security: 'max-age=15552000, max-age=300',
-          content_encoding: 'gzip',
         }
       )
     # products page2
@@ -113,7 +111,6 @@ class SccAccountSyncTest < ActiveSupport::TestCase
           x_request_id: '17e6707a-1134-403d-a49c-7344442446c1',
           x_runtime: '6.671012',
           strict_transport_security: 'max-age=15552000, max-age=300',
-          content_encoding: 'gzip',
         }
       )
   end
