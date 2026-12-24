@@ -24,6 +24,7 @@ class SccAccount < ApplicationRecord
   belongs_to :sync_task, class_name: 'ForemanTasks::Task'
   has_many :scc_products, dependent: :destroy
   has_many :scc_repositories, dependent: :destroy
+  has_many :scc_subscriptions, dependent: :destroy
   belongs_to :foreman_tasks_recurring_logic, :inverse_of => :scc_account, :class_name => 'ForemanTasks::RecurringLogic', :dependent => :destroy
   belongs_to :task_group, :class_name => 'SccAccountSyncPlanTaskGroup', :inverse_of => :scc_account
 
@@ -258,6 +259,29 @@ class SccAccount < ApplicationRecord
       rescue ActiveRecord::RecordNotFound
         ::Foreman::Logging.logger('foreman_scc_manager').info "Failed to find parent scc_product '#{up['name']}'."
       end
+    end
+  end
+
+  def update_scc_subscriptions(upstream_subscriptions)
+    transaction do
+      upstream_subscriptions.each do |data|
+        subscription = scc_subscriptions.find_or_initialize_by(scc_id: data['id'])
+        subscription.update!(
+          name: data['name'],
+          subscription_type: data['type'],
+          status: data['status'],
+          starts_at: data['starts_at'],
+          expires_at: data['expires_at'],
+          system_limit: data['system_limit'],
+          systems_count: data['systems_count'],
+          virtual_count: data['virtual_count'],
+          regcode: data['regcode'],
+          product_classes: data['product_classes'] || [],
+          scc_products: scc_products.where(scc_id: data['product_ids'] || [])
+        )
+      end
+      # remove subscriptions SCC no longer returns
+      scc_subscriptions.where.not(scc_id: upstream_subscriptions.map { |data| data['id'] }).destroy_all
     end
   end
 
