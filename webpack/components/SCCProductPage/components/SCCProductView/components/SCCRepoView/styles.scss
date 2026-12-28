@@ -1,14 +1,6 @@
-.pf-v5-c-button.pf-m-plain {
-  --pf-v5-c-button--PaddingTop: var(--pf-v5-global--spacer--xs);
-  --pf-v5-c-button--PaddingRight: var(--pf-v5-global--spacer--sm);
-  --pf-v5-c-button--PaddingBottom: var(--pf-v5-global--spacer--xs);
-  --pf-v5-c-button--PaddingLeft: var(--pf-v5-global--spacer--sm);
+.pf-v6-c-button.pf-m-plain {
+  --pf-v6-c-button--PaddingBlockStart: var(--pf-t--global--spacer--xs);
+  --pf-v6-c-button--PaddingInlineEnd: var(--pf-t--global--spacer--sm);
+  --pf-v6-c-button--PaddingBlockEnd: var(--pf-t--global--spacer--xs);
+  --pf-v6-c-button--PaddingInlineStart: var(--pf-t--global--spacer--sm);
 }
-
-.pf-v5-c-dropdown__toggle::before {
-  --pf-v5-c-button--PaddingTop: var(--pf-v5-global--spacer--xs);
-  --pf-v5-c-button--PaddingRight: var(--pf-v5-global--spacer--xs);
-  --pf-v5-c-button--PaddingBottom: var(--pf-v5-global--spacer--xs);
-  --pf-v5-c-button--PaddingLeft: var(--pf-v5-global--spacer--xs);
-}
-

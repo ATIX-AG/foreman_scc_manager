@@ -26,19 +26,15 @@ const SCCCredentialsCard = ({
   onBaseUrlChange,
   onTestConnection,
 }) => (
-  <Card isFlat ouiaId="scc-credentials-card">
-    <CardHeader ouiaId="scc-credentials-card-header">
-      <CardTitle
-        component="h2"
-        className="pf-v5-u-font-size-xl pf-v5-u-mt-0"
-        ouiaId="scc-credentials-card-title"
-      >
+  <Card ouiaId="scc-credentials-card">
+    <CardHeader>
+      <CardTitle component="h2" className="pf-v6-u-font-size-xl pf-v6-u-mt-0">
         {__('SCC Account Credentials')}
       </CardTitle>
     </CardHeader>
-    <CardBody ouiaId="scc-credentials-card-body">
-      <Grid hasGutter ouiaId="scc-credentials-grid">
-        <GridItem span={12} ouiaId="scc-name-grid-item">
+    <CardBody>
+      <Grid hasGutter>
+        <GridItem span={12}>
           <FormGroup
             label={<span>{__('Name')}</span>}
             isRequired
@@ -55,14 +51,13 @@ const SCCCredentialsCard = ({
           </FormGroup>
         </GridItem>
 
-        <GridItem span={12} ouiaId="scc-login-grid-item">
+        <GridItem span={12}>
           <FormGroup
             label={
               <Tooltip
                 content={__(
                   "Use your 'Organization credentials' obtained from the SUSE Customer Center."
                 )}
-                ouiaId="scc-login-tooltip"
               >
                 <span>{__('Login')}</span>
               </Tooltip>
@@ -81,7 +76,7 @@ const SCCCredentialsCard = ({
           </FormGroup>
         </GridItem>
 
-        <GridItem span={12} ouiaId="scc-password-grid-item">
+        <GridItem span={12}>
           <FormGroup
             label={<span>{__('Password')}</span>}
             isRequired
@@ -99,7 +94,7 @@ const SCCCredentialsCard = ({
           </FormGroup>
         </GridItem>
 
-        <GridItem span={12} ouiaId="scc-base-url-grid-item">
+        <GridItem span={12}>
           <FormGroup
             label={<span>{__('Base URL')}</span>}
             isRequired
@@ -116,7 +111,7 @@ const SCCCredentialsCard = ({
           </FormGroup>
         </GridItem>
 
-        <GridItem span={12} ouiaId="scc-test-connection-grid-item">
+        <GridItem span={12}>
           <div className="scc-account-form-test-connection">
             <Button
               variant="secondary"

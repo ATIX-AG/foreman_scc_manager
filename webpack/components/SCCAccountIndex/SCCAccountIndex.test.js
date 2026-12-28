@@ -103,15 +103,15 @@ jest.mock(
       )
     );
 
-    const Modal = ({ title, isOpen, children, actions }) =>
+    const Modal = ({ isOpen, children }) =>
       isOpen ? (
-        <div role="dialog" aria-label={title}>
-          <h2>{title}</h2>
+        <div role="dialog" aria-labelledby="mock-modal-title">
           {children}
-          {Array.isArray(actions) &&
-            actions.map((node, i) => <div key={i}>{node}</div>)}
         </div>
       ) : null;
+    const ModalHeader = ({ title }) => <h2 id="mock-modal-title">{title}</h2>;
+    const ModalBody = ({ children }) => <div>{children}</div>;
+    const ModalFooter = ({ children }) => <div>{children}</div>;
 
     return {
       __esModule: true,
@@ -122,8 +122,25 @@ jest.mock(
       DropdownItem,
       MenuToggle,
       Modal,
+      ModalHeader,
+      ModalBody,
+      ModalFooter,
     };
   },
+  { virtual: true }
+);
+
+jest.mock(
+  'foremanReact/components/common/EmptyState',
+  () => ({
+    EmptyStatePattern: ({ header, description, action }) => (
+      <div data-testid="empty-state">
+        <h2>{header}</h2>
+        <p>{description}</p>
+        {action}
+      </div>
+    ),
+  }),
   { virtual: true }
 );
 
@@ -165,7 +182,7 @@ describe('SccAccountsIndex', () => {
   });
 
   it('shows expected table headers', () => {
-    renderComponent();
+    renderComponent([{ id: 1, name: 'Acc A' }]);
     ['Name', 'Products', 'Last synced', 'Actions'].forEach((h) => {
       expect(screen.getByText(h)).toBeInTheDocument();
     });
@@ -274,18 +291,14 @@ describe('SccAccountsIndex', () => {
     );
   });
 
-  it('empty state: renders headers and no data rows', () => {
+  it('empty state: renders the welcome page with an add link and no table', () => {
     renderComponent([]);
 
-    ['Name', 'Products', 'Last synced', 'Actions'].forEach((h) => {
-      expect(screen.getByText(h)).toBeInTheDocument();
-    });
-
-    expect(screen.getAllByRole('row')).toHaveLength(1);
-
-    expect(screen.queryByLabelText('Actions menu')).not.toBeInTheDocument();
+    expect(screen.getByTestId('empty-state')).toBeInTheDocument();
+    expect(screen.getByText('Welcome to SCC Manager')).toBeInTheDocument();
     expect(
-      screen.queryByRole('button', { name: 'Select Products' })
-    ).not.toBeInTheDocument();
+      screen.getByRole('link', { name: 'Add SCC account' })
+    ).toHaveAttribute('href', '/scc_accounts/new');
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
   });
 });

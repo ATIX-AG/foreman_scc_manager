@@ -216,12 +216,11 @@ const GenericSelector = ({
             : {})}
         >
           <Button
+            icon={<TimesIcon aria-hidden />}
             variant="plain"
             ouiaId={ouiaId.concat('scc-product-picker-button')}
             onClick={onClearButtonClick}
-          >
-            <TimesIcon aria-hidden />
-          </Button>
+          />
         </TextInputGroupUtilities>
       </TextInputGroup>
     </MenuToggle>

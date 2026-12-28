@@ -154,9 +154,9 @@ const SCCAccountForm = ({
 
   return (
     <PageSection
+      hasBodyWrapper={false}
       isFilled
       className="scc-account-form-section"
-      ouiaId="scc-account-form-page-section"
     >
       <Title
         headingLevel="h1"
@@ -172,8 +172,8 @@ const SCCAccountForm = ({
         onSubmit={handleSubmit}
         ouiaId="scc-account-form"
       >
-        <Stack hasGutter ouiaId="scc-account-form-stack">
-          <StackItem ouiaId="scc-credentials-stack-item">
+        <Stack hasGutter>
+          <StackItem>
             <SCCCredentialsCard
               name={name}
               login={login}
@@ -188,7 +188,7 @@ const SCCAccountForm = ({
             />
           </StackItem>
 
-          <StackItem ouiaId="scc-token-refresh-stack-item">
+          <StackItem>
             <SCCTokenRefreshCard
               interval={interval}
               intervalOptions={intervalOptions}
@@ -202,7 +202,7 @@ const SCCAccountForm = ({
             />
           </StackItem>
 
-          <StackItem ouiaId="scc-sync-settings-stack-item">
+          <StackItem>
             <SCCSyncSettingsCard
               gpgKey={gpgKey}
               gpgKeyOptions={gpgKeyOptions}
@@ -222,7 +222,7 @@ const SCCAccountForm = ({
             />
           </StackItem>
 
-          <StackItem ouiaId="scc-form-actions-stack-item">
+          <StackItem>
             <Button
               variant="primary"
               type="submit"

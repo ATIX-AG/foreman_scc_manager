@@ -17,7 +17,7 @@
     "url": "git+ssh://git@github.com/ATIX-AG/foreman_scc_manager.git"
   },
   "peerDependencies": {
-    "@theforeman/vendor": ">= 8.16.0"
+    "@theforeman/vendor": ">= 15.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.7.0",

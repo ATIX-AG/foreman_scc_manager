@@ -5,33 +5,35 @@ import { sprintf, translate as __ } from 'foremanReact/common/I18n';
 import {
   Card,
   CardBody,
+  Content,
+  ContentVariants,
   Modal,
-  TextContent,
-  Text,
-  TextList,
-  TextListItem,
-  TextListVariants,
-  TextVariants,
+  ModalHeader,
+  ModalBody,
 } from '@patternfly/react-core';
 
 const generateRepoList = (repoNames, productName) => (
   <Fragment key={productName}>
-    <TextListItem key={productName}>{productName}</TextListItem>
-    <TextList key={repoNames}>
+    <Content component="li" key={productName}>
+      {productName}
+    </Content>
+    <Content component="ul" key={repoNames}>
       {repoNames.map((repo) => (
-        <TextListItem key={repo}>{repo}</TextListItem>
+        <Content component="li" key={repo}>
+          {repo}
+        </Content>
       ))}
-    </TextList>
+    </Content>
   </Fragment>
 );
 
 const generateProductList = (reposToSubscribe) => (
-  <TextList
+  <Content
     key={reposToSubscribe.map((p) => p.productName)}
-    component={TextListVariants.ol}
+    component={ContentVariants.ol}
   >
     {reposToSubscribe.map((p) => generateRepoList(p.repoNames, p.productName))}
-  </TextList>
+  </Content>
 );
 
 const SCCProductPickerModal = ({
@@ -42,40 +44,48 @@ const SCCProductPickerModal = ({
 }) => (
   <Modal
     ouiaId="scc-product-picker-modal"
-    title={__('Summary of SUSE product subscription')}
     isOpen={isOpen}
     onClose={onClose}
     variant="medium"
+    aria-labelledby="scc-product-picker-modal-title"
   >
-    <Card ouiaId="scc-product-picker-modal-card">
-      <CardBody>
-        <TextContent key={taskId}>
-          <Text
-            ouiaId={'scc-subscription-task-message-'.concat(taskId)}
-            key={'scc-subscription-task-message-'.concat(taskId)}
-          >
-            {__('The subscription task with id ')}
-            <Text
-              ouiaId={'scc-subscription-task-link-'.concat(taskId)}
-              key={'scc-subscription-task-link-'.concat(taskId)}
-              component={TextVariants.a}
-              target="_blank"
-              href={sprintf('/foreman_tasks/tasks/%s', taskId)}
+    <ModalHeader
+      title={__('Summary of SUSE product subscription')}
+      labelId="scc-product-picker-modal-title"
+    />
+    <ModalBody>
+      <Card ouiaId="scc-product-picker-modal-card">
+        <CardBody>
+          <Content key={taskId}>
+            <Content
+              component="p"
+              ouiaId={'scc-subscription-task-message-'.concat(taskId)}
+              key={'scc-subscription-task-message-'.concat(taskId)}
             >
-              {sprintf('%s', taskId)}
-            </Text>
-            {__(' has started successfully.')}
-          </Text>
-          <Text
-            ouiaId={'scc-subscription-import-summary-'.concat(taskId)}
-            key={'scc-subscription-import-summary-'.concat(taskId)}
-          >
-            {__('The following products will be imported:')}
-          </Text>
-          {generateProductList(reposToSubscribe)}
-        </TextContent>
-      </CardBody>
-    </Card>
+              {__('The subscription task with id ')}
+              <Content
+                ouiaId={'scc-subscription-task-link-'.concat(taskId)}
+                key={'scc-subscription-task-link-'.concat(taskId)}
+                component={ContentVariants.a}
+                target="_blank"
+                href={sprintf('/foreman_tasks/tasks/%s', taskId)}
+              >
+                {sprintf('%s', taskId)}
+              </Content>
+              {__(' has started successfully.')}
+            </Content>
+            <Content
+              component="p"
+              ouiaId={'scc-subscription-import-summary-'.concat(taskId)}
+              key={'scc-subscription-import-summary-'.concat(taskId)}
+            >
+              {__('The following products will be imported:')}
+            </Content>
+            {generateProductList(reposToSubscribe)}
+          </Content>
+        </CardBody>
+      </Card>
+    </ModalBody>
   </Modal>
 );
 SCCProductPickerModal.propTypes = {

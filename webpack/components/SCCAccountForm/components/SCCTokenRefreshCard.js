@@ -28,26 +28,21 @@ const SCCTokenRefreshCard = ({
   onRefreshDateChange,
   onRefreshTimeChange,
 }) => (
-  <Card isFlat ouiaId="scc-token-refresh-card">
-    <CardHeader ouiaId="scc-token-refresh-card-header">
-      <CardTitle
-        component="h2"
-        className="pf-v5-u-font-size-xl pf-v5-u-mt-0"
-        ouiaId="scc-token-refresh-card-title"
-      >
+  <Card ouiaId="scc-token-refresh-card">
+    <CardHeader>
+      <CardTitle component="h2" className="pf-v6-u-font-size-xl pf-v6-u-mt-0">
         {__('Token Refresh Settings')}
       </CardTitle>
     </CardHeader>
-    <CardBody ouiaId="scc-token-refresh-card-body">
-      <Grid hasGutter ouiaId="scc-token-refresh-grid">
-        <GridItem sm={6} md={6} lg={6} ouiaId="scc-interval-grid-item">
+    <CardBody>
+      <Grid hasGutter>
+        <GridItem sm={6} md={6} lg={6}>
           <FormGroup
             label={
               <Tooltip
                 content={__(
                   'The token refresh interval is used to periodically update the SCC authentication tokens of any imported products.'
                 )}
-                ouiaId="scc-interval-tooltip"
               >
                 <span>{__('Refresh interval')}</span>
               </Tooltip>
@@ -92,8 +87,8 @@ const SCCTokenRefreshCard = ({
           </FormGroup>
         </GridItem>
 
-        <GridItem sm={6} md={6} lg={6} ouiaId="scc-refresh-time-grid-item">
-          <div className="pf-v5-u-w-100">
+        <GridItem sm={6} md={6} lg={6}>
+          <div className="pf-v6-u-w-100">
             <DateTimeField
               id="scc-refresh-time"
               label={
@@ -101,7 +96,6 @@ const SCCTokenRefreshCard = ({
                   content={__(
                     'Specifies the daily time when the SCC authentication token refresh process starts. Set this to a time outside of business hours (e.g., during the night) to minimize disruption.'
                   )}
-                  ouiaId="scc-refresh-time-tooltip"
                 >
                   <span>{__('Refresh time')}</span>
                 </Tooltip>
